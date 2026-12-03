@@ -88,7 +88,7 @@ await runBars({
 
     // Pacer: small SPYX flip every 45 bars until the filled target is safely
     // cleared, keeping the always-long core untouched in size terms.
-    if (bar > 0 && bar % PACER_EVERY === 22 && filled + pacerCount < FILLED_TARGET + 8) {
+    if (bar > 0 && bar % PACER_EVERY === 22 && filled < FILLED_TARGET + 6) {
       const pacer = PACER_DOLLARS * unit;
       if (pacerBuyNext) {
         if (buyWorth('SPYX', pacer, 'pacer')) pacerCount += 1;
